@@ -102,6 +102,29 @@ The last line writes out the entire conversation. It should end in 10 numbered c
 
 In the real world, when using the OpenAI API, the need for chains like this seems to come up fairly often and they generate a lot of ugly code. This example would have taken pages of code, but here the meaning is tight and maintainable.
 
-It's also possible to use Ouro in cases where you need to run a chain, do some server processing, and then continue with the chain. Or take the output from one prompt and use it as part of a prompt somewhere else.
+It's also possible to use Ouro in cases where you need to run a chain, do some server or human processing, and then continue with the chain. Or take the output from one prompt and use it as part of a prompt somewhere else. **There's a lot of power there.** We're talking about ideas like chain-of-thought.
 
 In the example above, you could of course continue the chain much longer, attempting to write an entire story. The results of chaining in this way will be much better than if you had tried to do it in a single prompt. More importantly, chaining creates points where a human could intervene. The resulting collaboration can be very powerful.
+
+## What else?
+Ouro's structure lends itself very well to text processing. Take our example, which ends with a list of 10 characters. You could do something like this:
+
+```
+var characters = await dialog
+    .SystemMessage("# Writer\r\n" +
+                   "You are a brilliant writer who creates and refines scenes for sci-fi stories.")
+    .UserMessage("Generate 10 great story ideas.")
+    .SendAndAppend()
+    .UserMessage("From this list, identify the story idea that will bring the most joy to the world. Create an outline for it using the 3-act structure.")
+    .SendAndAppend()
+    .UserMessage("Generate 10 ideas for a main character, numbered. Only include the numbered list. Use no additional commentary.\r\n" +
+                 "Format: [Number]. [Name]: [Summary]")
+    .SendAndExtractNumberedList();
+```
+
+This is the same example, but we've replaced the `.Execute()` line with `SendAndExtractNumberedList()`. This runs some powerful, heavily-tested pattern matching and returns List\<NumberedListItem>, which has an Index field for the number and a Text field with the details about the character. 
+
+This, like `Execute()`, is called a Terminator because it tells Ouro to run all the commands you've chained. There are other Terminators, like `ExtractString()` which just gets a string, and potential for working with a few other kinds of responses. It turns out you can tell GPT to only respond with yes or no, and you can also tell it to only respond with a likert scale like Strongly Agree, etc. That one is great because likert scales can be quantified as numbers which has many interesting uses.
+
+## What's Next?
+This is all we have for documentation at the moment. We can write more if there's interest. We are always looking for collaborators so please reach out if you want to get involved and grow the C# AI scene.
