@@ -8,12 +8,18 @@ Ouro is built on top of [Betalgo](https://github.com/betalgo/openai), an open so
 # How do I get started?
 First, you need to sign up for OpenAI and get an API key. This is separate from ChatGPT Pro.
 
+_You should never save keys directly in source code. If you commit code to a public repo that contains an OpenAI key in plaintext, they will disable it within seconds. Look into [secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets?view=aspnetcore-6.0&tabs=windows) for best practices._
 ## Dependency Injection
-Drop this in `Program.cs` under service configuration:
+Drop this into `Program.cs` under service configuration:
 
-`services.AddOuroboros("[Key]");`
+`services.AddOuroboros("[SECRET]");`
 
-For security, you shouldn't save keys directly in source code. Look into [secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets?view=aspnetcore-6.0&tabs=windows) for best practices.
+From there, you can inject OuroClient into MVC controllers, Blazor pages, etc.
+
+## Without Dependency Injection
+You can create an OuroClient directly like this:
+
+`var client = new OuroClient("[SECRET]");`
 
 # First Steps
 
