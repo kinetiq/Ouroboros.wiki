@@ -99,11 +99,11 @@ The last line writes out the entire conversation and is mostly for debugging. In
 
 ### What's the point?
 
-In the real world, the need for chains like this seems to come up fairly often and they generate a lot of ugly code. This example would have taken pages, but here the meaning is tight and maintainable.
+In the real world, the need for chains comes up fairly often and they generate a lot of hideous code. This example would have taken pages, but here the meaning is tight and maintainable.
 
-It's also possible to use Ouro in cases where you need to run a chain, do some server or human processing, and then continue with the chain. Or take the output from one prompt and use it as part of a new prompt somewhere else. **There's a lot of power there.** We're talking about ideas like chain-of-thought.
+It's also possible to use Ouro in cases where you need to run a chain, do some server or human processing, and then continue with the chain. Or take the output from one prompt and use it as part of a new prompt somewhere else.
 
-In the example above, you could of course continue the chain much longer, attempting to write an entire story. The results of chaining in this way will be much better than if you had tried to do it in one operation. More importantly, chaining creates points where a human could intervene. The resulting collaboration can be very powerful.
+In the example above, you could of course continue the chain much longer, attempting to write an entire story. The results of chaining in this way will be much better than if you had tried to do it in one operation. More importantly, chaining creates points where a human could intervene. **The resulting collaboration can be very powerful and seems to be missed entirely by most people.**
 
 ## What else?
 Ouro's structure lends itself very well to text processing. Take our example, which ends with a list of 10 characters. You could do something like this:
