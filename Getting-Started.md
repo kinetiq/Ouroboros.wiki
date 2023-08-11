@@ -52,7 +52,7 @@ First, we create a dialog:
 
 `var dialog = client.CreateDialog();`
 
-Dialogs keeps track of the chain you're working on including all messages and any errors. It has several methods of manipulating messages. It holds a reference to the client, and uses it to call OpenAI for you.
+Dialogs keeps track of the chain you're working on including all messages and any errors. They give you several methods of manipulating messages. Behind the scenes, it also holds a reference to the client and uses it to call OpenAI for you.
 
 Next, we put a prompt together.
 
@@ -64,7 +64,7 @@ await dialog
     .SendAndAppend()
 ```
 
-The system message tells the prompt what its purpose is. The user message is the equivalent of typing a message into ChatGPT.
+The system message tells the prompt what it's purpose is. The user message is the equivalent of typing a message into ChatGPT.
 
 `SendAndAppend()` executes the prompt and then adds the result as a new message. This is pretty basic; at this point we've just built up a prompt and run it.
 
@@ -82,7 +82,7 @@ Now we're chaining. This is like a ChatGPT session on autopilot. The 10 great st
     .Execute();
 ```
 
-More chaining. Now we're generating character ideas. The `Execute()` command is important, it tells the dialog to run these commands, one by one.
+More chaining. This time we're generating character ideas. The `Execute()` command is important. It tells the dialog to run all the commands you entered.
 
 ```
 if (dialog.HasErrors)
@@ -95,15 +95,15 @@ Console.WriteLine(dialog.ToString());
 
 This shows that the dialog can report back if any errors happened during execution, even if multiple API calls are involved. Note that by default, Polly is set up to do multiple retries. Currently, the OpenAI API can be a little flaky, so this is important for real-world applications.
 
-The last line writes out the entire conversation. It should end in 10 numbered character ideas.
+The last line writes out the entire conversation and is mostly for debugging. In this case, it will return all messages ending in 10 numbered character ideas.
 
 ### What's the point?
 
-In the real world, when using the OpenAI API, the need for chains like this seems to come up fairly often and they generate a lot of ugly code. This example would have taken pages of code, but here the meaning is tight and maintainable.
+In the real world, the need for chains like this seems to come up fairly often and they generate a lot of ugly code. This example would have taken pages, but here the meaning is tight and maintainable.
 
-It's also possible to use Ouro in cases where you need to run a chain, do some server or human processing, and then continue with the chain. Or take the output from one prompt and use it as part of a prompt somewhere else. **There's a lot of power there.** We're talking about ideas like chain-of-thought.
+It's also possible to use Ouro in cases where you need to run a chain, do some server or human processing, and then continue with the chain. Or take the output from one prompt and use it as part of a new prompt somewhere else. **There's a lot of power there.** We're talking about ideas like chain-of-thought.
 
-In the example above, you could of course continue the chain much longer, attempting to write an entire story. The results of chaining in this way will be much better than if you had tried to do it in a single prompt. More importantly, chaining creates points where a human could intervene. The resulting collaboration can be very powerful.
+In the example above, you could of course continue the chain much longer, attempting to write an entire story. The results of chaining in this way will be much better than if you had tried to do it in one operation. More importantly, chaining creates points where a human could intervene. The resulting collaboration can be very powerful.
 
 ## What else?
 Ouro's structure lends itself very well to text processing. Take our example, which ends with a list of 10 characters. You could do something like this:
@@ -124,6 +124,8 @@ var characters = await dialog
 This is the same example, but we've replaced the `.Execute()` line with `SendAndExtractNumberedList()`. This runs some powerful, heavily-tested pattern matching and returns List\<NumberedListItem>, which has an Index field for the number and a Text field with the details about the character. 
 
 This, like `Execute()`, is called a Terminator because it tells Ouro to run all the commands you've chained. There are other Terminators, like `ExtractString()` which just gets a string, and potential for working with a few other kinds of responses. It turns out you can tell GPT to only respond with yes or no, and you can also tell it to only respond with a likert scale like Strongly Agree, etc. That one is great because likert scales can be quantified as numbers which has many interesting uses.
+
+When you use a Terminator, it is important to check the dialog for errors. If your communication with OpenAI fails, the return value of your terminator will likely be empty.
 
 ## What's Next?
 This is all we have for documentation at the moment. We can write more if there's interest. We are always looking for collaborators so please reach out if you want to get involved and grow the C# AI scene.
