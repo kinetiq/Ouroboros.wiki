@@ -128,4 +128,4 @@ This, like `Execute()`, is called a Terminator because it tells Ouro to run all 
 When you use a Terminator, it is important to check the dialog for errors. If your communication with OpenAI fails, the return value of your terminator will likely be empty.
 
 ## What's Next?
-This is all we have for documentation at the moment. We can write more if there's interest. We are always looking for collaborators so please reach out if you want to get involved and grow the C# AI scene.
+Although there's much more to cover, this is all we have for documentation at the moment. We will write more if there's interest. We are always looking for collaborators so please reach out if you want to get involved and grow the C# AI scene!
