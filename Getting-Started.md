@@ -22,7 +22,7 @@ You can create an OuroClient directly like this:
 `var client = new OuroClient("[SECRET]");`
 
 # Simple Chaining
-Consider this simple example, which you can paste right into a console app:
+Consider this simple example, which you can find in the repo under Ouroboros.Console > program.cs
 
 ```var client = new OuroClient("[SECRET]");
 var dialog = client.CreateDialog();
