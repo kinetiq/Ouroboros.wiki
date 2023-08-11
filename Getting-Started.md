@@ -38,10 +38,12 @@ await dialog
                  "Format: [Number]. [Name]: [Summary]")
     .SendAndAppend()
     .Execute();
+
 if (dialog.HasErrors)
 {
     Console.WriteLine("Last Error: " + dialog.LastError);
 }
+
 Console.WriteLine(dialog.ToString());
 ```
 
@@ -96,4 +98,10 @@ This shows that the dialog can report back if any errors happened during executi
 
 The last line writes out the entire conversation. It should end in 10 numbered character ideas.
 
+### What's the point?
 
+In the real world, when using the OpenAI API, the need for chains like this seems to come up fairly often and they generate a lot of ugly code. This example would have taken pages of code, but here the meaning is tight and maintainable.
+
+It's also possible to use Ouro in cases where you need to run a chain, do some server processing, and then continue with the chain. Or take the output from one prompt and use it as part of a prompt somewhere else.
+
+In the example above, you could of course continue the chain much longer, attempting to write an entire story. The results of chaining in this way will be much better than if you had tried to do it in a single prompt. More importantly, chaining creates points where a human could intervene. The resulting collaboration can be very powerful.
