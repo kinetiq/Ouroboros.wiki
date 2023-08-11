@@ -23,7 +23,77 @@ You can create an OuroClient directly like this:
 `var client = new OuroClient("[SECRET]");`
 
 # Simple Chaining
+Consider this simple example, which you can paste right into a console app:
 
+```var client = new OuroClient("[SECRET]");
+var dialog = client.CreateDialog();
+await dialog
+    .SystemMessage("# Writer\r\n" +
+                   "You are a brilliant writer who creates and refines scenes for sci-fi stories.")
+    .UserMessage("Generate 10 great story ideas.")
+    .SendAndAppend()
+    .UserMessage("From this list, identify the story idea that will bring the most joy to the world. Create an outline for it using the 3-act structure.")
+    .SendAndAppend()
+    .UserMessage("Generate 10 ideas for a main character, numbered. Only include the numbered list. Use no additional commentary.\r\n" +
+                 "Format: [Number]. [Name]: [Summary]")
+    .SendAndAppend()
+    .Execute();
+if (dialog.HasErrors)
+{
+    Console.WriteLine("Last Error: " + dialog.LastError);
+}
+Console.WriteLine(dialog.ToString());
+```
 
+### Detailed Breakdown
+
+First, we create a dialog:
+
+`var dialog = client.CreateDialog();`
+
+Dialogs keeps track of the chain you're working on including all messages and any errors. It has several methods of manipulating messages. It holds a reference to the client, and uses it to call OpenAI for you.
+
+Next, we put a prompt together.
+
+```
+await dialog
+    .SystemMessage("# Writer\r\n" +
+                   "You are a brilliant writer who creates and refines scenes for sci-fi stories.")
+    .UserMessage("Generate 10 great story ideas.")
+    .SendAndAppend()
+```
+
+The system message tells the prompt what its purpose is. The user message is the equivalent of typing a message into ChatGPT.
+
+`SendAndAppend()` executes the prompt and then adds the result as a new message. This is pretty basic; at this point we've just built up a prompt and run it.
+
+```
+    .UserMessage("From this list, identify the story idea that will bring the most joy to the world. Create an outline for it using the 3-act structure.")
+    .SendAndAppend()
+```
+
+Now we're chaining. This is like a ChatGPT session on autopilot. The 10 great story ideas are in there, even though a human never necessarily sees them, and we tell it to choose one and write an outline. It does, and we tell it to add this onto our conversation.
+
+```
+    .UserMessage("Generate 10 ideas for a main character, numbered. Only include the numbered list. Use no additional commentary.\r\n" +
+                 "Format: [Number]. [Name]: [Summary]")
+    .SendAndAppend()
+    .Execute();
+```
+
+More chaining. Now we're generating character ideas. The `Execute()` command is important, it tells the dialog to run these commands, one by one.
+
+```
+if (dialog.HasErrors)
+{
+    Console.WriteLine("Last Error: " + dialog.LastError);
+}
+
+Console.WriteLine(dialog.ToString());
+```
+
+This shows that the dialog can report back if any errors happened during execution, even if multiple API calls are involved. Note that by default, Polly is set up to do multiple retries. Currently, the OpenAI API can be a little flaky, so this is important for real-world applications.
+
+The last line writes out the entire conversation. It should end in 10 numbered character ideas.
 
 
